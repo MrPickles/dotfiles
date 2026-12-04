@@ -50,7 +50,6 @@ export LS_COLORS=
 plugins=(
   git
   history-substring-search
-  vi-mode
   async
 )
 
@@ -211,20 +210,13 @@ fi
 setopt correct # enable spelling suggestions
 setopt rmstarsilent # silence rm * confirmation
 
-# Decrease delay in entering normal mode in shell.
-# https://www.johnhawthorn.com/2012/09/vi-escape-delays/
-KEYTIMEOUT=10
-
 ################################################################################
 # Actions with side-effects after sourcing Oh-My-ZSH
 ################################################################################
 
 # Set key bindings.
-bindkey -v # vi mode for shell
-# Keep C-x C-e available in vi insert mode (in addition to `v` in normal mode).
-autoload -Uz edit-command-line
-zle -N edit-command-line
-bindkey -M viins '^X^E' edit-command-line
+# Emacs mode (with C-x C-e for $EDITOR and C-x C-v for vi normal mode).
+bindkey -e
 # Key bindings for history search.
 bindkey '\e[3~' delete-char
 bindkey '^R' history-incremental-search-backward
