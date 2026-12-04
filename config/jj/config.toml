@@ -6,7 +6,7 @@ retrunk = ["rebase", "-d", "trunk()"]
 
 [revset-aliases]
 "closest_bookmark(to)" = "heads(::to & bookmarks())"
-"fork_history(to, from)" = "fork_point(to | from)..@"
+"fork_history(to, from)" = "fork_point(to | from)..to"
 
 [template-aliases]
 "format_timestamp(timestamp)" = "timestamp.ago()"

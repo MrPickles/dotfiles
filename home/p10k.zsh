@@ -327,7 +327,7 @@
     emulate -L zsh
     # $1 = workspace root, $2 = 1 if Watchman snapshots this workspace,
     # $3 = op head from the previous successful query (may be empty).
-    cd "$1"
+    cd -- "$1" || return 1
     if (( ! $2 )); then
       jj util snapshot >/dev/null 2>&1
     fi
@@ -347,7 +347,8 @@
         trunk()
       )" -T "separate(' ', bookmarks, tags)" 2> /dev/null | cut -d ' ' -f 1)
     if [[ -n $branch ]]; then
-      [[ $branch =~ "\*$" ]] && branch=${branch::-1}
+      branch=${branch%\*}
+      branch=${branch%\?\?}
 
       # Quote symbol(s) for jj revsets so bookmarks with `-` or `/` parse safely.
       local branch_rev
@@ -377,10 +378,12 @@
         )
       ' 2>/dev/null))
       local JJ_STATUS_LOCAL_BRANCH=$branch
-      local JJ_STATUS_COMMITS_AHEAD=$counts[2]
-      local JJ_STATUS_COMMITS_BEHIND=$counts[3]
-      local JJ_STATUS_COMMITS_AHEAD_PLUS=$counts[4]
-      local JJ_STATUS_COMMITS_BEHIND_PLUS=$counts[5]
+      # In `jj bookmark list`, `if(remote, ...)` evaluates on the remote bookmark:
+      # remote ahead of local = local behind; remote behind local = local ahead.
+      local JJ_STATUS_COMMITS_BEHIND=$counts[2]
+      local JJ_STATUS_COMMITS_AHEAD=$counts[3]
+      local JJ_STATUS_COMMITS_BEHIND_PLUS=$counts[4]
+      local JJ_STATUS_COMMITS_AHEAD_PLUS=$counts[5]
     fi
 
     ## jj_change + jj_desc + jj_status (one `jj log -r @`)
@@ -465,11 +468,11 @@
     ## jj_remote
     # ⇣42 if behind the remote.
     (( JJ_STATUS_COMMITS_BEHIND )) && res+=" ${green}⇣${JJ_STATUS_COMMITS_BEHIND}"
-    (( JJ_STATUS_COMMITS_BEHIND_PLUS )) && res+="${JJ_STATUS_COMMITS_BEHIND_PLUS}"
+    [[ $JJ_STATUS_COMMITS_BEHIND_PLUS == "+" ]] && res+="${JJ_STATUS_COMMITS_BEHIND_PLUS}"
     # ⇡42 if ahead of the remote; no leading space if also behind the remote: ⇣42⇡42.
     (( JJ_STATUS_COMMITS_AHEAD && !JJ_STATUS_COMMITS_BEHIND )) && res+=" "
     (( JJ_STATUS_COMMITS_AHEAD )) && res+="${green}⇡${JJ_STATUS_COMMITS_AHEAD}"
-    (( JJ_STATUS_COMMITS_AHEAD_PLUS )) && res+="${JJ_STATUS_COMMITS_AHEAD_PLUS}"
+    [[ $JJ_STATUS_COMMITS_AHEAD_PLUS == "+" ]] && res+="${JJ_STATUS_COMMITS_AHEAD_PLUS}"
 
     ## jj_change
     # 'zyxw' with the standard jj color coding for shortest name

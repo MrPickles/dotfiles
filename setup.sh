@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
 # Public setup entrypoint for this dotfiles repo.
-# By default it symlinks the dotfiles, installs the shared git include, and
-# bootstraps oh-my-zsh. Optional machine-level dependencies can also be
-# installed with --install-deps.
+# By default it symlinks the dotfiles and bootstraps oh-my-zsh. Optional
+# machine-level dependencies can also be installed with --install-deps.
 
 set -euo pipefail
 
@@ -227,6 +226,15 @@ unlink_file() {
   fi
 }
 
+remove_legacy_git_include() {
+  # Git loads ~/.config/git/config natively before ~/.gitconfig. An explicit
+  # include.path in ~/.gitconfig loads it twice and overrides local settings.
+  if [[ -f ~/.gitconfig ]] \
+    && grep -Fxq ~/.config/git/config < <(git config -f ~/.gitconfig --get-all include.path 2>/dev/null || true); then
+    git config -f ~/.gitconfig --fixed-value --unset-all include.path ~/.config/git/config
+  fi
+}
+
 build_dotfiles() {
   local dotfile
   local source_file
@@ -258,9 +266,7 @@ build_dotfiles() {
     link_file "${source_folder}" "${target_folder}"
   done < <(find "${script_dir}/config" -mindepth 1 -maxdepth 1 -type d | sort)
 
-  if ! git config -f ~/.gitconfig --get-all include.path 2>/dev/null | grep -Fxq ~/.config/git/config; then
-    git config -f ~/.gitconfig --add include.path ~/.config/git/config
-  fi
+  remove_legacy_git_include
 
   # Custom bat themes must be compiled locally; delta also reads this cache.
   if command -v bat >/dev/null 2>&1; then
@@ -295,10 +301,7 @@ clean_dotfiles() {
     unlink_file "${config_folder}" "${target_folder}"
   done < <(find "${script_dir}/config" -mindepth 1 -maxdepth 1 -type d | sort)
 
-  if [[ -f ~/.gitconfig ]] \
-    && git config -f ~/.gitconfig --get-all include.path 2>/dev/null | grep -Fxq ~/.config/git/config; then
-    git config -f ~/.gitconfig --fixed-value --unset-all include.path ~/.config/git/config
-  fi
+  remove_legacy_git_include
 }
 
 main() {

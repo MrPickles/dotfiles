@@ -152,7 +152,7 @@ if _has fzf; then
   zstyle ':fzf-tab:*' switch-group ',' '.'
 
   if _has eza; then
-    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --icons --color=always $realpath'
+    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --icons --level 3 --color=always --group-directories-first $realpath | head -200'
 
     # Display source tree and file preview for ALT-C.
     FZF_ALT_C_OPTS="--preview 'eza --tree --icons --level 3 --color=always --group-directories-first {} | head -200'"

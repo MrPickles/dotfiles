@@ -113,8 +113,8 @@ Per-machine overrides (not in git):
 * `~/.vimrc.local`
 * `~/.tmux.conf.local`
 
-Git: shared config is `config/git/config` and is included for you. Put tokens
-and host-specific settings in `~/.gitconfig`.
+Git: shared config is `~/.config/git/config` (loaded by Git automatically). Put
+tokens and host-specific settings in `~/.gitconfig`, which overrides it.
 
 Jujutsu: shared config is `config/jj/config.toml`. Put private settings in
 `~/.jjconfig.toml`. jj merges the two automatically.

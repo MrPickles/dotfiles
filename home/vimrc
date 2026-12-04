@@ -13,6 +13,7 @@ call plug#begin()
 " Let Tim Pope set sensible defaults for us.
 Plug 'tpope/vim-sensible'
 
+Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 
 " Git-release plugins.

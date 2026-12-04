@@ -139,25 +139,26 @@ defaults write com.apple.finder ShowMountedServersOnDesktop -bool false
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
-# Configure Finder Toolbar (Top Bar) arrangement (requires plutil to nest array inside dictionary)
-plutil -replace "NSToolbar Configuration Browser" -json '{
-  "TB Is Shown": true,
-  "TB Icon Size Mode": 1,
-  "TB Size Mode": 1,
-  "TB Display Mode": 2,
-  "TB Item Identifiers": [
-    "com.apple.finder.BACK",
-    "com.apple.finder.QUIK",
-    "NSToolbarSpaceItem",
-    "com.apple.finder.SWCH",
-    "com.apple.finder.ARNG",
-    "NSToolbarSpaceItem",
-    "com.apple.finder.INFO",
-    "com.apple.finder.ACTN",
-    "NSToolbarSpaceItem",
-    "com.apple.finder.SRCH"
-  ]
-}' ~/Library/Preferences/com.apple.finder.plist
+# Configure Finder Toolbar (Top Bar) arrangement via defaults so cfprefsd stays in sync
+defaults write com.apple.finder "NSToolbar Configuration Browser" '<dict>
+  <key>TB Is Shown</key><true/>
+  <key>TB Icon Size Mode</key><integer>1</integer>
+  <key>TB Size Mode</key><integer>1</integer>
+  <key>TB Display Mode</key><integer>2</integer>
+  <key>TB Item Identifiers</key>
+  <array>
+    <string>com.apple.finder.BACK</string>
+    <string>com.apple.finder.QUIK</string>
+    <string>NSToolbarSpaceItem</string>
+    <string>com.apple.finder.SWCH</string>
+    <string>com.apple.finder.ARNG</string>
+    <string>NSToolbarSpaceItem</string>
+    <string>com.apple.finder.INFO</string>
+    <string>com.apple.finder.ACTN</string>
+    <string>NSToolbarSpaceItem</string>
+    <string>com.apple.finder.SRCH</string>
+  </array>
+</dict>'
 
 # Hide the "Tags" section from the sidebar
 defaults write com.apple.finder ShowRecentTags -bool false
