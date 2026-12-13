@@ -102,7 +102,6 @@
     background_jobs         # presence of background jobs
     virtualenv              # python virtual environment (https://docs.python.org/3/library/venv.html)
     kubecontext             # current kubernetes context (https://kubernetes.io/)
-    terraform               # terraform workspace (https://www.terraform.io)
     vi_mode                 # vi mode
     time                    # current time
     # =========================[ Line #2 ]=========================
@@ -654,13 +653,6 @@
   typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
   typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_WITH_PYENV=false
   typeset -g POWERLEVEL9K_VIRTUALENV_{LEFT,RIGHT}_DELIMITER=
-
-
-  ################[ terraform: terraform workspace (https://www.terraform.io) ]#################
-  typeset -g POWERLEVEL9K_TERRAFORM_SHOW_DEFAULT=false
-  typeset -g POWERLEVEL9K_TERRAFORM_CLASSES=(
-      '*'         OTHER)
-  typeset -g POWERLEVEL9K_TERRAFORM_OTHER_FOREGROUND="${TOKYONIGHT[blue1]}"
 
   #############[ kubecontext: current kubernetes context (https://kubernetes.io/) ]#############
   typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|kubens|kubectx|oc|istioctl|kogito|k9s|helmfile|flux|fluxctl|stern|kubeseal|skaffold|kubent|kubecolor'
