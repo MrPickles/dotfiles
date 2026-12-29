@@ -84,6 +84,10 @@ export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 # Opt out of CLI telemetry (https://consoledonottrack.com/).
 export DO_NOT_TRACK=1
 
+# Disable Claude Code non-essential traffic (telemetry, error reporting,
+# feedback commands, and auto-updates).
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+
 # Disable T3 Code product telemetry and OpenTelemetry tracing.
 export T3CODE_TELEMETRY_ENABLED=false
 export T3CODE_OTEL_SDK_DISABLED=true
